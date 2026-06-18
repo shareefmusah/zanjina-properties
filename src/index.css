@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-brand-gray text-brand-slate font-sans antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-brand-dark font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphic Layouts */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(0, 77, 77, 0.04);
+  }
+
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .glass-card-dark {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Interactive Premium Buttons */
+  .btn-primary {
+    @apply bg-brand-teal text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-brand-tealDark shadow-lg shadow-brand-teal/10 hover:shadow-brand-teal/20 transform hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-brand-orange text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-brand-orangeHover shadow-lg shadow-brand-orange/10 hover:shadow-brand-orange/20 transform hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border-2 border-brand-teal text-brand-teal bg-transparent px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-brand-teal hover:text-white transform hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-outline-white {
+    @apply border-2 border-white text-white bg-transparent px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-white hover:text-brand-dark transform hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2;
+  }
+
+  /* Section Styles */
+  .section-padding {
+    @apply py-20 px-4 md:px-8 max-w-7xl mx-auto;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-brand-gray;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-teal rounded-full;
+  border: 2px solid #F8F9FA;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brand-tealDark;
+}
+
+/* Image Hover Zoom Container */
+.zoom-container {
+  overflow: hidden;
+  position: relative;
+}
+.zoom-img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.zoom-container:hover .zoom-img {
+  transform: scale(1.08);
+}
